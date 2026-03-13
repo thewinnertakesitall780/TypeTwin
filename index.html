@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type Twin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;0,700;0,800;1,300;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <div class="wordmark" aria-label="Type Twin">
+          <span>TYPE</span>
+          <span>TWIN</span>
+        </div>
+        <div class="header-meta">
+          <p>Screenshot typography matcher</p>
+          <p>Made for finding a Google Slides substitute fast.</p>
+        </div>
+      </header>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>UPLOAD SCREENSHOT</span>
+          <span>DRAW A CROP</span>
+          <span>COMPARE THE OFFICIAL GOOGLE FONTS CATALOG</span>
+          <span>CHECK REGULAR / BOLD / ITALIC / BOLD ITALIC</span>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="hero-kicker">
+          <p class="eyebrow">Type Twin</p>
+          <p class="hero-note">Editorial feel. Practical output.</p>
+        </div>
+        <h1>
+          Find the <em>closest</em> Google Font to your screenshot.
+        </h1>
+        <p class="intro">
+          Upload a screenshot, drag a crop over the lettering, type the exact
+          words, and rank Google Fonts by visual similarity so you can reuse a
+          close match in Google Slides.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <div class="field-group">
+            <label class="field-label" for="imageUpload">Screenshot</label>
+            <input id="imageUpload" type="file" accept="image/*" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sampleText">Text in screenshot</label>
+            <textarea
+              id="sampleText"
+              rows="3"
+              placeholder="Example: The quick brown fox"
+            ></textarea>
+            <p class="hint">Manual text entry gives the matcher something concrete to render and compare.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="catalogMode">Catalog source</label>
+              <select id="catalogMode">
+                <option value="official" selected>Official full catalog</option>
+                <option value="quick">Quick shortlist</option>
+              </select>
+              <p class="hint">Full catalog checks the official Google Fonts family list and takes longer.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="resultCount">Results</label>
+              <select id="resultCount">
+                <option value="5">Top 5</option>
+                <option value="8" selected>Top 8</option>
+                <option value="12">Top 12</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="matchButton" class="primary-button">Compare Fonts</button>
+
+          <div class="status-card">
+            <p class="status-label">Status</p>
+            <p id="statusText">Upload an image to begin.</p>
+          </div>
+
+          <div class="notes-card">
+            <p class="notes-title">Best results</p>
+            <ul>
+              <li>Use a screenshot with one font style and a plain background.</li>
+              <li>Crop tightly around the text before comparing.</li>
+              <li>Dark text on a light background is the most reliable case.</li>
+              <li>The full catalog is comprehensive but noticeably slower than the shortlist.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="panel stage-panel">
+          <div class="stage-header">
+            <div>
+              <p class="field-label">Crop target</p>
+              <p class="hint">Drag across the preview to select the text sample.</p>
+            </div>
+            <button id="resetCropButton" class="ghost-button" type="button">Reset crop</button>
+          </div>
+          <div class="stage-frame">
+            <canvas id="previewCanvas" width="960" height="620" aria-label="Screenshot preview"></canvas>
+          </div>
+        </section>
+      </section>
+
+      <section class="results-shell">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Matches</p>
+            <h2>Closest Google Fonts</h2>
+          </div>
+        </div>
+        <div id="resultsList" class="results-list">
+          <div class="empty-state">
+            Your ranked matches will appear here after you run a comparison.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./catalog.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
